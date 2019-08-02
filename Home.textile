@@ -1,0 +1,25 @@
+*Technologies, Technical Challenges and Brief Explanation*
+
+Geological data has very different types. Geological representation of a location varies due to used coordinate reference system. Geocentric, geographic and projected coordinate systems are used in the area. Knowing Google Maps API uses the geographic (vertical) coordinate system is essential. In the vertical system latitude and longitude values represents parallel and meridian values of the place. Thus, places are shown with a marker on the map. 
+
+Although ontological classes designed to provide “touches”, ” wiki Address”, “is part of” and  “overlaps” relations and places can be shown with polygons, implementation of them is left to further studies.  
+
+Ontology created in Protégé. The ontology contains 508 axioms, 354 Logical axioms, 78 classes, 7 object properties, 10 data properties, 59 individuals. Ontology contains classes that define different kinds of places; places that are either formed by nature (island, beach, etc.) or defined by humans (hotel, restaurant, etc.). The instance data is derived from Google Maps.
+
+Virtuoso is used for ontology data server. Linked data is added to server as conductor role as Quad Store with http://localhost:8890/geolocation Named Graph IRI. 
+
+Jena is used for Java provider of Virtuoso. 
+
+Sparql is used for querying the ontology. But Jena and Virtuoso have different dialects for it. To generalize Sparql query http://sparql.org/validate/query generator is used. Besides that, to use Jena queries with Virtuoso server, query must be sent to http://localhost:8890/sparql address. 
+
+To reach Google Maps Api and represent desired location on Google Map, the project created as an enterprise application. This is achieved with using Spring Boot for project architecture. Spring Boot makes it easy to create stand-alone, production-grade Spring based Applications that you can "just run".  
+
+With Spring boot user does not need to establish a Tomcat Server because the project consists it. User interfaces as web pages hosted by Tomcat Server which is available with the project run on http://localhost:8080/ . To run the project appropriately, port 8080 must be free before the run.
+
+Thymeleaf is used for creating user interfaces. Thymeleaf is a modern server-side Java template engine for both web and stand-alone environments. Thymeleaf has html-like syntax and creates web pages according to html files on the fly. One problem with Google Maps Api integration is that developer has to find a way to add JavaScript functions, external JavaScript library, a Google Map and a marker for the location in a thymeleaf file. The problem can be easily overcome by following instructions on documentation.
+
+To use Google Maps Api in the application, it is required to have a Google developer account and create a Map key to use map. Application sends requests to Google with this key. In the application Google Map JavaScript Api is used.
+
+*Experience and Discussion*
+
+Geological representation is a very deep area and its implementation needs reaching land registry information. Polygonal representation and mereological and topological relations requires further research and data. In the project user can search places in an ontology via an interface and the system finds latitude and longitude values of the location and shows the location of the place on a Google Map.
